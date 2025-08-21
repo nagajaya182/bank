@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTVAULT - Your Digital Banking Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md fade-in">
+            <div class="text-center mb-8">
+                <div class="text-4xl font-bold text-blue-600 mb-2">🏦 TrustVault</div>
+                <h2 class="text-2xl font-bold text-gray-800">Welcome Back</h2>
+                <p class="text-gray-600">Sign in to your account</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="loginUsername" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your username">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors mb-4">
+                    Sign In
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-gray-600">Don't have an account? 
+                        <button type="button" onclick="showRegisterModal()" class="text-blue-600 hover:text-blue-700 font-semibold">Sign up</button>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-8 w-full max-w-md slide-up">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Create Account</h3>
+                <p class="text-gray-600">Join TrustVault today</p>
+            </div>
+            
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="registerName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="registerUsername" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Choose a username">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="registerPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="registerPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a password">
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="button" onclick="closeRegisterModal()" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl font-bold text-blue-600">🏦 TrustVault</div>
+                        <div class="hidden md:block">
+                            <span class="text-gray-600">Welcome back, </span>
+                            <span id="userName" class="font-semibold text-gray-800"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right hidden md:block">
+                            <div class="text-sm text-gray-600">Account Balance</div>
+                            <div id="headerBalance" class="text-xl font-bold text-green-600">$0.00</div>
+                        </div>
+                        <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white border-b">
+            <div class="container mx-auto px-4">
+                <div class="flex space-x-8">
+                    <button onclick="showTab('overview')" class="tab-btn py-4 px-2 border-b-2 border-blue-600 text-blue-600 font-semibold">Overview</button>
+                    <button onclick="showTab('deposit')" class="tab-btn py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-blue-600">Deposit</button>
+                    <button onclick="showTab('transfer')" class="tab-btn py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-blue-600">Transfer</button>
+                    <button onclick="showTab('history')" class="tab-btn py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-blue-600">History</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl">💰</div>
+                            <div class="text-green-500 text-sm font-semibold">Current</div>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-800" id="overviewBalance">$0.00</div>
+                        <div class="text-gray-600">Current Balance</div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl">📈</div>
+                            <div class="text-blue-500 text-sm font-semibold">This Month</div>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-800" id="monthlyIncome">$0.00</div>
+                        <div class="text-gray-600">Income</div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl">🔄</div>
+                            <div class="text-purple-500 text-sm font-semibold">Total</div>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-800" id="totalTransactions">0</div>
+                        <div class="text-gray-600">Transactions</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Quick Actions</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <button onclick="showTab('deposit')" class="flex items-center space-x-4 p-6 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-xl">💰</div>
+                            <div class="text-left">
+                                <div class="font-semibold text-gray-800">Deposit Money</div>
+                                <div class="text-gray-600 text-sm">Add funds to your account</div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="showTab('transfer')" class="flex items-center space-x-4 p-6 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl">🔄</div>
+                            <div class="text-left">
+                                <div class="font-semibold text-gray-800">Transfer Money</div>
+                                <div class="text-gray-600 text-sm">Send money to others</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deposit Tab -->
+            <div id="tab-deposit" class="tab-content hidden">
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-8">Deposit Money</h3>
+                        
+                        <form id="depositForm" onsubmit="handleDeposit(event)">
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500 text-lg">$</span>
+                                    <input type="number" id="depositAmount" step="0.01" min="1" required class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg" placeholder="0.00">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-8">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Description (Optional)</label>
+                                <input type="text" id="depositDescription" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="What's this deposit for?">
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-green-600 text-white py-4 rounded-xl font-semibold text-lg hover:bg-green-700 transition-colors">
+                                Deposit Money
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer Tab -->
+            <div id="tab-transfer" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Transfer Form -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-8">Send Money</h3>
+                        
+                        <form id="transferForm" onsubmit="handleTransfer(event)">
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Username</label>
+                                <input type="text" id="transferUsername" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter recipient's username">
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500 text-lg">$</span>
+                                    <input type="number" id="transferAmount" step="0.01" min="1" required class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg" placeholder="0.00">
+                                </div>
+                                <div class="mt-2 text-sm text-gray-500">
+                                    Available: <span id="transferBalance" class="font-semibold text-green-600">$0.00</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-semibold text-lg hover:bg-blue-700 transition-colors">
+                                Send Money
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Transfer Summary -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-8">Recent Transfers</h3>
+                        <div id="recentTransfers" class="space-y-4">
+                            <div class="text-center py-8">
+                                <div class="text-4xl mb-4">💸</div>
+                                <p class="text-gray-500">No recent transfers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="tab-history" class="tab-content hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-2xl font-bold text-gray-800">Transaction History</h3>
+                        <div class="flex space-x-2">
+                            <button onclick="filterHistory('all')" class="filter-btn px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">All</button>
+                            <button onclick="filterHistory('deposit')" class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Deposits</button>
+                            <button onclick="filterHistory('transfer_sent')" class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Sent</button>
+                            <button onclick="filterHistory('transfer_received')" class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Received</button>
+                        </div>
+                    </div>
+                    
+                    <div id="transactionHistory" class="space-y-4">
+                        <div class="text-center py-12">
+                            <div class="text-6xl mb-4">📊</div>
+                            <h4 class="text-xl font-semibold text-gray-600 mb-2">No Transactions Yet</h4>
+                            <p class="text-gray-500">Your transaction history will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('bankUsers')) || [];
+        let transactions = JSON.parse(localStorage.getItem('bankTransactions')) || [];
+        let currentBalance = 0;
+
+        // Utility function to generate unique IDs
+        function generateUniqueId() {
+            return Math.random().toString(36).substr(2, 9) + Date.now();
+        }
+
+        // Authentication functions
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                currentBalance = user.balance || 0;
+                showDashboard();
+                showNotification('Welcome back!', 'success');
+            } else {
+                showNotification('Invalid username or password', 'error');
+            }
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.getElementById('registerModal').classList.add('flex');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('flex');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const username = document.getElementById('registerUsername').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (users.find(u => u.username === username)) {
+                showNotification('Username already exists', 'error');
+                return;
+            }
+            
+            const newUser = {
+                id: generateUniqueId(),
+                name,
+                username,
+                phone,
+                password,
+                balance: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+            
+            closeRegisterModal();
+            showNotification('Account created successfully! Please login.', 'success');
+            
+            document.getElementById('loginUsername').value = username;
+        }
+
+        function logout() {
+            currentUser = null;
+            currentBalance = 0;
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.name;
+            updateBalanceDisplays();
+            updateOverviewStats();
+            loadTransactionHistory();
+            showTab('overview');
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-blue-600';
+            });
+            
+            event.target.className = 'tab-btn py-4 px-2 border-b-2 border-blue-600 text-blue-600 font-semibold';
+            
+            if (tabName === 'transfer') {
+                document.getElementById('transferBalance').textContent = `$${currentBalance.toFixed(2)}`;
+            }
+        }
+
+        // Balance update functions
+        function updateBalanceDisplays() {
+            document.getElementById('headerBalance').textContent = `$${currentBalance.toFixed(2)}`;
+            document.getElementById('overviewBalance').textContent = `$${currentBalance.toFixed(2)}`;
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].balance = currentBalance;
+                currentUser.balance = currentBalance;
+                localStorage.setItem('bankUsers', JSON.stringify(users));
+            }
+        }
+
+        function updateOverviewStats() {
+            const userTransactions = transactions.filter(t => 
+                (t.userId === currentUser.id && (t.type === 'deposit' || t.type === 'transfer_sent')) || 
+                (t.userId === currentUser.id && t.type === 'transfer_received')
+            );
+            
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            
+            const monthlyTransactions = userTransactions.filter(t => {
+                const transactionDate = new Date(t.date);
+                return transactionDate.getMonth() === currentMonth && transactionDate.getFullYear() === currentYear;
+            });
+            
+            const monthlyIncome = monthlyTransactions
+                .filter(t => t.type === 'deposit' || t.type === 'transfer_received')
+                .reduce((sum, t) => sum + t.amount, 0);
+                
+            document.getElementById('monthlyIncome').textContent = `$${monthlyIncome.toFixed(2)}`;
+            document.getElementById('totalTransactions').textContent = userTransactions.length;
+        }
+
+        // Transaction functions
+        function addTransaction(type, amount, description, recipient = null, recipientId = null) {
+            const transaction = {
+                id: generateUniqueId(),
+                userId: currentUser.id,
+                type,
+                amount,
+                description,
+                recipient,
+                recipientId,
+                date: new Date().toISOString(),
+                status: 'completed'
+            };
+            
+            transactions.push(transaction);
+            localStorage.setItem('bankTransactions', JSON.stringify(transactions));
+            
+            updateOverviewStats();
+            loadTransactionHistory();
+        }
+
+        // Deposit functions
+        function handleDeposit(event) {
+            event.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const description = document.getElementById('depositDescription').value || 'Deposit';
+            
+            if (amount <= 0) {
+                showNotification('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            currentBalance += amount;
+            updateBalanceDisplays();
+            
+            addTransaction('deposit', amount, description);
+            
+            document.getElementById('depositForm').reset();
+            
+            showNotification(`Successfully deposited $${amount.toFixed(2)}`, 'success');
+        }
+
+        // Transfer functions
+        function handleTransfer(event) {
+            event.preventDefault();
+            
+            const recipientUsername = document.getElementById('transferUsername').value;
+            const amount = parseFloat(document.getElementById('transferAmount').value);
+            
+            if (amount <= 0) {
+                showNotification('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            if (amount > currentBalance) {
+                showNotification('Insufficient funds', 'error');
+                return;
+            }
+            
+            const recipient = users.find(u => u.username === recipientUsername);
+            if (!recipient) {
+                showNotification('Recipient username not found', 'error');
+                return;
+            }
+            
+            if (recipient.id === currentUser.id) {
+                showNotification('Cannot transfer to your own account', 'error');
+                return;
+            }
+            
+            currentBalance -= amount;
+            updateBalanceDisplays();
+            
+            const recipientIndex = users.findIndex(u => u.id === recipient.id);
+            if (recipientIndex !== -1) {
+                users[recipientIndex].balance += amount;
+                localStorage.setItem('bankUsers', JSON.stringify(users));
+            }
+            
+            addTransaction('transfer_sent', amount, `Sent to ${recipient.name}`, recipientUsername, recipient.id);
+            
+            transactions.push({
+                id: generateUniqueId(),
+                userId: recipient.id,
+                type: 'transfer_received',
+                amount,
+                description: `Received from ${currentUser.name}`,
+                recipient: currentUser.username,
+                recipientId: currentUser.id,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            localStorage.setItem('bankTransactions', JSON.stringify(transactions));
+            
+            document.getElementById('transferForm').reset();
+            
+            showNotification(`Successfully transferred $${amount.toFixed(2)} to ${recipientUsername}`, 'success');
+            updateRecentTransfers();
+        }
+
+        function updateRecentTransfers() {
+            const userTransactions = transactions
+                .filter(t => 
+                    (t.userId === currentUser.id && t.type === 'transfer_sent') || 
+                    (t.userId === currentUser.id && t.type === 'transfer_received')
+                )
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
+            
+            const container = document.getElementById('recentTransfers');
+            
+            if (userTransactions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="text-4xl mb-4">💸</div>
+                        <p class="text-gray-500">No recent transfers</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = userTransactions.map(t => {
+                const isSent = t.type === 'transfer_sent';
+                return `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div>
+                            <div class="font-semibold">${t.description}</div>
+                            <div class="text-sm text-gray-500">${new Date(t.date).toLocaleTimeString()}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="${isSent ? 'text-red-600' : 'text-green-600'} font-semibold">
+                                ${isSent ? '-' : '+'}$${t.amount.toFixed(2)}
+                            </div>
+                            <div class="text-sm text-gray-500">${isSent ? 'Debited' : 'Credited'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // History functions
+        function loadTransactionHistory() {
+            const userTransactions = transactions.filter(t => 
+                (t.userId === currentUser.id && (t.type === 'deposit' || t.type === 'transfer_sent')) || 
+                (t.userId === currentUser.id && t.type === 'transfer_received')
+            ).sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            displayTransactions(userTransactions);
+            updateRecentTransfers();
+        }
+
+        function filterHistory(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors';
+            });
+            event.target.className = 'filter-btn px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors';
+            
+            const userTransactions = transactions
+                .filter(t => 
+                    (t.userId === currentUser.id && (t.type === 'deposit' || t.type === 'transfer_sent')) || 
+                    (t.userId === currentUser.id && t.type === 'transfer_received')
+                )
+                .filter(t => type === 'all' || t.type === type)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            document.querySelector('#tab-history h3').textContent = `Transaction History (${type === 'all' ? 'All' : type.replace('_', ' ')})`;
+            displayTransactions(userTransactions);
+        }
+
+        function displayTransactions(transactionList) {
+            const container = document.getElementById('transactionHistory');
+            
+            if (transactionList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">📊</div>
+                        <h4 class="text-xl font-semibold text-gray-600 mb-2">No Transactions Found</h4>
+                        <p class="text-gray-500">No transactions match your current filter</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = transactionList.map(t => {
+                const isPositive = t.type === 'deposit' || t.type === 'transfer_received';
+                const icon = t.type === 'deposit' ? '💰' : t.type === 'transfer_sent' ? '➡️' : '⬅️';
+                const color = isPositive ? 'text-green-600' : 'text-red-600';
+                const sign = isPositive ? '+' : '-';
+                const label = isPositive ? 'Credited' : 'Debited';
+                
+                return `
+                    <div class="flex items-center justify-between p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-xl">${icon}</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${t.description}</h4>
+                                <div class="text-sm text-gray-500">${new Date(t.date).toLocaleDateString()}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold ${color}">${sign}$${t.amount.toFixed(2)}</div>
+                            <div class="text-sm text-gray-500">${new Date(t.date).toLocaleTimeString()} • ${label}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' : 
+                type === 'error' ? 'bg-red-500 text-white' : 
+                'bg-blue-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
